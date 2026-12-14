@@ -1,0 +1,56 @@
+
+=============================================
+ENTERPRISE AI CUSTOMER INTELLIGENCE
+CUSTOMER INSIGHTS REPORT
+=============================================
+
+Report Generated: 2026-12-10 15:12:27
+
+1. CUSTOMER OVERVIEW
+---------------------------------------------
+Total Customers       : 10
+Active Customers      : 7
+Churned Customers     : 3
+Churn Rate            : 30.00%
+
+2. REVENUE ANALYSIS
+---------------------------------------------
+Total Monthly Revenue : Rs. 18400.00
+Average Monthly Spend : Rs. 1840.00
+Highest Spending Plan : Premium
+
+3. CUSTOMER LIFETIME VALUE
+---------------------------------------------
+Average CLV           : Rs. 22080.00
+Total Estimated CLV   : Rs. 220800.00
+
+4. CHURN RISK ANALYSIS
+---------------------------------------------
+High Risk Customers   : 2
+Medium Risk Customers : 1
+Low Risk Customers    : 7
+
+5. TOP VALUE CUSTOMER
+---------------------------------------------
+Customer ID           : C007
+Customer Name         : Vijay
+Monthly Spend         : Rs. 3500.00
+
+6. SEGMENT ANALYSIS
+---------------------------------------------
+customer_segment
+0     960.0
+1    2525.0
+2    3500.0
+
+7. BUSINESS RECOMMENDATIONS
+---------------------------------------------
+1. Provide retention offers to high-risk customers.
+2. Encourage Basic plan customers to upgrade.
+3. Reward high-value Premium customers.
+4. Improve customer engagement and satisfaction.
+5. Monitor churn risk regularly.
+
+=============================================
+END OF CUSTOMER INSIGHTS REPORT
+=============================================

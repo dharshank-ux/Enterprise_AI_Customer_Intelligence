@@ -1,0 +1,38 @@
+customer_id,name,plan,monthly_spend,churn_risk,recommendation
+C001,Arun,Premium,2500,Low Risk,Maintain customer satisfaction through regular engagement.
+C001,Arun,Premium,2500,Low Risk,Offer loyalty rewards and exclusive benefits.
+C001,Arun,Premium,2500,Low Risk,Recognize this high-value customer with special rewards.
+C001,Arun,Premium,2500,Low Risk,Reward long-term loyalty with special membership benefits.
+C002,Priya,Basic,800,Medium Risk,Medium Priority: Improve engagement through targeted campaigns.
+C002,Priya,Basic,800,Medium Risk,Suggest upgrading from Basic to Standard plan with suitable benefits.
+C002,Priya,Basic,800,Medium Risk,Provide affordable offers to increase customer spending.
+C002,Priya,Basic,800,Medium Risk,Improve onboarding and customer engagement.
+C003,Karthik,Standard,1500,Low Risk,Maintain customer satisfaction through regular engagement.
+C003,Karthik,Standard,1500,Low Risk,Promote Premium plan features to increase customer value.
+C003,Karthik,Standard,1500,Low Risk,Improve onboarding and customer engagement.
+C004,Divya,Premium,3000,Low Risk,Maintain customer satisfaction through regular engagement.
+C004,Divya,Premium,3000,Low Risk,Offer loyalty rewards and exclusive benefits.
+C004,Divya,Premium,3000,Low Risk,Recognize this high-value customer with special rewards.
+C004,Divya,Premium,3000,Low Risk,Reward long-term loyalty with special membership benefits.
+C005,Rahul,Basic,700,High Risk,High Priority: Provide personalized retention offers and discounts.
+C005,Rahul,Basic,700,High Risk,Suggest upgrading from Basic to Standard plan with suitable benefits.
+C005,Rahul,Basic,700,High Risk,Provide affordable offers to increase customer spending.
+C005,Rahul,Basic,700,High Risk,Improve onboarding and customer engagement.
+C006,Meena,Standard,1200,Low Risk,Maintain customer satisfaction through regular engagement.
+C006,Meena,Standard,1200,Low Risk,Promote Premium plan features to increase customer value.
+C006,Meena,Standard,1200,Low Risk,Improve onboarding and customer engagement.
+C007,Vijay,Premium,3500,Low Risk,Maintain customer satisfaction through regular engagement.
+C007,Vijay,Premium,3500,Low Risk,Offer loyalty rewards and exclusive benefits.
+C007,Vijay,Premium,3500,Low Risk,Recognize this high-value customer with special rewards.
+C007,Vijay,Premium,3500,Low Risk,Reward long-term loyalty with special membership benefits.
+C008,Anitha,Basic,600,High Risk,High Priority: Provide personalized retention offers and discounts.
+C008,Anitha,Basic,600,High Risk,Suggest upgrading from Basic to Standard plan with suitable benefits.
+C008,Anitha,Basic,600,High Risk,Provide affordable offers to increase customer spending.
+C008,Anitha,Basic,600,High Risk,Improve onboarding and customer engagement.
+C009,Suresh,Standard,1800,Low Risk,Maintain customer satisfaction through regular engagement.
+C009,Suresh,Standard,1800,Low Risk,Promote Premium plan features to increase customer value.
+C009,Suresh,Standard,1800,Low Risk,Improve onboarding and customer engagement.
+C010,Kavya,Premium,2800,Low Risk,Maintain customer satisfaction through regular engagement.
+C010,Kavya,Premium,2800,Low Risk,Offer loyalty rewards and exclusive benefits.
+C010,Kavya,Premium,2800,Low Risk,Recognize this high-value customer with special rewards.
+C010,Kavya,Premium,2800,Low Risk,Reward long-term loyalty with special membership benefits.

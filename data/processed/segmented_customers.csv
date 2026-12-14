@@ -1,0 +1,11 @@
+customer_id,name,age,gender,city,plan,monthly_spend,tenure_months,total_purchases,churn,external_id,external_city,company_name,customer_segment
+C001,Arun,25,Male,Chennai,Premium,2500,18,24,0,1,Gwenborough,Romaguera-Crona,1
+C002,Priya,29,Female,Bangalore,Basic,800,5,4,1,2,Wisokyburgh,Deckow-Crist,0
+C003,Karthik,32,Male,Coimbatore,Standard,1500,12,15,0,3,McKenziehaven,Romaguera-Jacobson,0
+C004,Divya,27,Female,Chennai,Premium,3000,24,32,0,4,South Elvis,Robel-Corkery,1
+C005,Rahul,35,Male,Madurai,Basic,700,3,2,1,5,Roscoeview,Keebler LLC,0
+C006,Meena,24,Female,Trichy,Standard,1200,10,11,0,6,South Christy,Considine-Lockman,0
+C007,Vijay,40,Male,Bangalore,Premium,3500,30,40,0,7,Howemouth,Johns Group,2
+C008,Anitha,31,Female,Chennai,Basic,600,2,1,1,8,Aliyaview,Abernathy Group,0
+C009,Suresh,28,Male,Salem,Standard,1800,15,18,0,9,Bartholomebury,Yost and Sons,1
+C010,Kavya,26,Female,Coimbatore,Premium,2800,20,28,0,10,Lebsackbury,Hoeger LLC,1

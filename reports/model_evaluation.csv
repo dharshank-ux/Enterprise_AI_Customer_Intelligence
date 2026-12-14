@@ -1,0 +1,4 @@
+Model,Evaluation Metric,Score
+Churn Prediction,Accuracy (training data),100.0
+Customer Segmentation,Cluster Assignment Match,100.0
+Revenue Prediction,MAE (training data),55.75

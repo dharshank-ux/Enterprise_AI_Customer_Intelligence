@@ -1,0 +1,4 @@
+plan,customer_count,average_spend,total_revenue
+Basic,3,700.0,2100
+Premium,4,2950.0,11800
+Standard,3,1500.0,4500

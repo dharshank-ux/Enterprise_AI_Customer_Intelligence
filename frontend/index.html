@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise AI Customer Intelligence</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f6fb;
+            color: #1e293b;
+            padding: 25px;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        header h1 {
+            margin-bottom: 10px;
+        }
+
+        #apiStatus {
+            margin-top: 12px;
+            color: #fbbf24;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #00000010;
+        }
+
+        .card h3 {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            font-size: 27px;
+            font-weight: bold;
+            color: #1d4ed8;
+        }
+
+        .section {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            overflow-x: auto;
+            box-shadow: 0 3px 12px #00000010;
+        }
+
+        .section h2 {
+            margin-bottom: 18px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: left;
+        }
+
+        th {
+            background: #eff6ff;
+            color: #1e40af;
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        .error {
+            color: #dc2626;
+            padding: 15px;
+        }
+
+        footer {
+            text-align: center;
+            color: #64748b;
+            padding: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Enterprise AI Customer Intelligence</h1>
+    <p>Customer Analytics, Churn Prediction and AI Recommendations</p>
+    <p id="apiStatus">Connecting to API...</p>
+</header>
+
+<div class="cards">
+
+    <div class="card">
+        <h3>Total Customers</h3>
+        <p id="totalCustomers">--</p>
+    </div>
+
+    <div class="card">
+        <h3>Active Customers</h3>
+        <p id="activeCustomers">--</p>
+    </div>
+
+    <div class="card">
+        <h3>Churned Customers</h3>
+        <p id="churnedCustomers">--</p>
+    </div>
+
+    <div class="card">
+        <h3>Monthly Revenue</h3>
+        <p id="monthlyRevenue">--</p>
+    </div>
+
+    <div class="card">
+        <h3>High Risk Customers</h3>
+        <p id="highRisk">--</p>
+    </div>
+
+    <div class="card">
+        <h3>Churn Rate</h3>
+        <p id="churnRate">--</p>
+    </div>
+
+</div>
+
+<div class="section">
+    <h2>Customer Details</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>City</th>
+                <th>Plan</th>
+                <th>Monthly Spend</th>
+                <th>Churn</th>
+            </tr>
+        </thead>
+        <tbody id="customerTable">
+            <tr>
+                <td colspan="6">Loading customers...</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="section">
+    <h2>Customer Recommendations</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Customer</th>
+                <th>Plan</th>
+                <th>Churn Risk</th>
+                <th>Recommendation</th>
+            </tr>
+        </thead>
+        <tbody id="recommendationTable">
+            <tr>
+                <td colspan="4">Loading recommendations...</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<footer>
+    Enterprise AI Customer Intelligence | Day 5 Dashboard
+</footer>
+
+<script>
+    const API = window.location.origin;
+
+    async function loadDashboard() {
+        const status = document.getElementById("apiStatus");
+
+        try {
+            const [customerResponse, recommendationResponse] =
+                await Promise.all([
+                    fetch(`${API}/customers`),
+                    fetch(`${API}/recommendations`)
+                ]);
+
+            if (!customerResponse.ok) {
+                throw new Error("Customers API failed");
+            }
+
+            if (!recommendationResponse.ok) {
+                throw new Error("Recommendations API failed");
+            }
+
+            const customers = await customerResponse.json();
+            const recommendations = await recommendationResponse.json();
+
+            if (!Array.isArray(customers) ||
+                !Array.isArray(recommendations)) {
+                throw new Error("Invalid API response");
+            }
+
+            const total = customers.length;
+
+            const active = customers.filter(
+                customer => Number(customer.churn) === 0
+            ).length;
+
+            const churned = customers.filter(
+                customer => Number(customer.churn) === 1
+            ).length;
+
+            const revenue = customers.reduce(
+                (sum, customer) =>
+                    sum + Number(customer.monthly_spend || 0), 0
+            );
+
+            const highRisk = new Set(
+                recommendations
+                    .filter(item => item.churn_risk === "High Risk")
+                    .map(item => item.customer_id)
+            ).size;
+
+            const churnPercentage =
+                total > 0 ? (churned / total) * 100 : 0;
+
+            document.getElementById("totalCustomers").textContent = total;
+            document.getElementById("activeCustomers").textContent = active;
+            document.getElementById("churnedCustomers").textContent = churned;
+
+            document.getElementById("monthlyRevenue").textContent =
+                "₹" + revenue.toLocaleString("en-IN");
+
+            document.getElementById("highRisk").textContent = highRisk;
+
+            document.getElementById("churnRate").textContent =
+                churnPercentage.toFixed(1) + "%";
+
+            const customerTable =
+                document.getElementById("customerTable");
+
+            customerTable.innerHTML = customers.map(customer => `
+                <tr>
+                    <td>${customer.customer_id}</td>
+                    <td>${customer.name}</td>
+                    <td>${customer.city}</td>
+                    <td>${customer.plan}</td>
+                    <td>₹${Number(customer.monthly_spend).toLocaleString("en-IN")}</td>
+                    <td>${Number(customer.churn) === 1 ? "Churned" : "Active"}</td>
+                </tr>
+            `).join("");
+
+            const recommendationTable =
+                document.getElementById("recommendationTable");
+
+            recommendationTable.innerHTML = recommendations.map(item => `
+                <tr>
+                    <td>${item.name}</td>
+                    <td>${item.plan}</td>
+                    <td>${item.churn_risk}</td>
+                    <td>${item.recommendation}</td>
+                </tr>
+            `).join("");
+
+            status.textContent = "API Connected Successfully";
+            status.style.color = "#86efac";
+
+        } catch (error) {
+            console.error("Dashboard Error:", error);
+
+            status.textContent = "Failed to load dashboard data";
+            status.style.color = "#fca5a5";
+
+            document.getElementById("customerTable").innerHTML =
+                `<tr><td colspan="6" class="error">Unable to load customer data.</td></tr>`;
+
+            document.getElementById("recommendationTable").innerHTML =
+                `<tr><td colspan="4" class="error">Unable to load recommendations.</td></tr>`;
+        }
+    }
+
+    loadDashboard();
+</script>
+
+</body>
+</html>
